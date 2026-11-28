@@ -1,18 +1,23 @@
-# AISuspendedBallChat-Vue3 AI助手组件
+
+
+# AISuspendedBallChat(AI助手组件)
 
 一个功能强大的AI聊天Vue3组件，支持流式响应、图片上传、语音播报、历史记录管理等功能。该AI组件可以作为悬浮球或独立面板使用。
 
+> **📢 0.4 大版本更新说明**：本次升级包含较多功能与内部调整，建议升级前充分验证业务链路。若升级后遇到暂时无法解决的问题，可回退至 **0.4 以前已验证可用的旧版本（0.3.x）**。
+
 **⚠️使用场景注意**: <u>当前是Vue3专用组件版本,如果您的业务是其他技术栈(例如React、Vue2、原生应用等),请使用 [ai-chat-embed 版本→](https://www.npmjs.com/package/ai-chat-embed)。</u>
 
-![Snipaste_2025-08-31_19-48-18.png](./aiChat.gif)
+![Snipaste_2025-08-31_19-48-18.png](https://luckycola.com.cn/public/imgs/luckycola_Imghub_forever_8sbgSs4M17686524429047868.jpeg)
 
 **《组件落地场景体验1-AI简历助手》**: [点击直达案例1🔗](https://luckycola.com.cn/public/resume/?t=123456789#/resume)
 
 **《组件落地场景体验2-AI编程助手》**: [点击直达案例2🔗](https://luckycola.com.cn/public/dist/onlineCodeEditor.html?t=123456789#/editor)
 
-> **🔔 温馨提示:** 如果您觉得阅读文档困难,也可以选择咨询*在线AI助手*: [🤖点击直达咨询→](https://luckycola.com.cn/public/dist/aiAgent.html?openChat=1#/)
+> **🔔 温馨提示:** 如果您觉得阅读文档困难,也可以选择咨询*在线AI助手*: [🤖点击直达咨询→](https://luckycola.com.cn/public/dist/aiAgent.html?openChat=1&t=123456789#/)
 ---
 
+![Snipaste_2025-08-31_19-48-18.png](./aiChat.gif)
 
 ## ✨ 特性
 
@@ -32,6 +37,7 @@
 - 📅 **渲染自定义组件**: 对话流中支持渲染自定义系列的组件(shoelace)
 - 📊 **ECharts 图表渲染**: 支持在 Markdown 中使用 echarts 代码块渲染图表
 - 🎛️ **更多抽屉**: 支持自定义"更多"抽屉面板，可通过插槽渲染自定义内容
+
 
 ## 📦 安装
 
@@ -396,13 +402,35 @@ const assistantConfig = {
 - `presetTasks`：预设任务列表
 - `onTaskClick`：触发预设任务点击的函数
 
+## 📋 截图粘贴与文字草稿
+
+`ChatPanel` 和 `SuspendedBallChat` 均支持以下配置：
+
+```vue
+<ChatPanel
+  url="/api/chat"
+  app-name="my-app"
+  domain-name="current-user-id"
+  storage-key="support-chat"
+  :enable-image-upload="true"
+  :enable-image-paste="true"
+  :enable-multi-image-upload="true"
+  :enable-local-storage="true"
+  :enable-draft="true"
+/>
+```
+
+- **截图粘贴**：输入框内 Ctrl/Cmd+V 添加 PNG/JPEG 截图，预览后配合文字发送。复用现有压缩、单图/三图上限、3MB 文件限制和图片回调；达到上限后拒绝新增并提示，先移除图片即可继续粘贴。普通文字粘贴不变，可用 `enable-image-paste=false` 单独关闭。
+- **草稿保存**：`enable-draft` 默认关闭，需同时开启本地存储。仅保存未发送文字，300ms 防抖，刷新或重开后恢复；发送或手动清空后删除，校验失败则保留。图片、引用内容和开关状态不保存。
+- **隔离与兼容**：草稿按 `storage-key + domain-name` 隔离，多实例/多用户请使用不同标识。切换标识会切换草稿；关闭保存会保留已有草稿；清空历史不清空正在编辑的草稿。存储不可用时仍可正常聊天。
+
 ## 📋 API 参考
 
 ### SuspendedBallChat Props
  
 | 属性名 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| `url` | `string` | `'/nlweb/query'` | API接口地址 |
+| `url` | `string` | `'/nlweb/query'` | 原业务 API 地址；配置 `openai-config` 时不使用 |
 | `app-name` | `string` | `'ai-chat'` | 应用名称 |
 | `disable-input` | `boolean` | `'false'` | 是否禁用输入框 |
 | `custom-placeholder` | `string` | `'请输入你的问题...'` | 输入框的placeholder |
@@ -421,6 +449,8 @@ const assistantConfig = {
 | `max-history-count` | `number` | `50` | 最大历史记录数量(非alpha版本中这个值建议设置不大于200避免影响性能;alpha版本为虚拟化版本不受限制) |
 | `context-history-count` | `number` | `10` | 作为上下文参与请求的历史消息条数（会自动向上取偶数；仅在 `enable-context=true` 时生效） |
 | `enable-image-upload` | `boolean` | `false` | 是否启用图片上传 |
+| `enable-image-paste` | `boolean` | `true` | 输入框支持 Ctrl/Cmd+V 粘贴截图；需开启 `enable-image-upload` |
+| `enable-draft` | `boolean` | `false` | 自动保存未发送文字；需开启 `enable-local-storage`，按 `storage-key/domain-name` 隔离 |
 | `enable-multi-image-upload` | `boolean` | `false` | 是否启用多图上传能力，开启后最多支持上传3张图片 |
 | `supported-custom-context` | `boolean` | `false` | 否启用页面内容(文件内容)选择引用功能 |
 | `enable-voice-input` | `boolean` | `false` | 是否启用语音输入 |
@@ -441,14 +471,15 @@ const assistantConfig = {
 | `welcome-config` | `WelcomeConfig` | - | 欢迎界面配置 |
 | `preset-tasks` | `PresetTask[]` | - | 预设任务列表 |
 | `assistant-config` | `AssistantConfig` | - | AI助手配置 |
-| `custom-request-config` | `CustomRequestConfig` | - | 自定义请求配置 |
+| `openai-config` | `OpenAIConfig \| null` | - | 可选的 OpenAI 兼容接口直连配置 |
+| `custom-request-config` | `CustomRequestConfig` | - | 原业务模式的自定义请求配置 |
 | `callbacks` | `ChatCallbacks` | - | 回调函数 |
 
 ### ChatPanel Props
  
 | 属性名 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| `url` | `string` | `'/nlweb/query'` | API接口地址 |
+| `url` | `string` | `'/nlweb/query'` | 原业务 API 地址；配置 `openai-config` 时不使用 |
 | `app-name` | `string` | `'ai-chat'` | 应用名称 |
 | `disable-input` | `boolean` | `'false'` | 是否禁用输入框 |
 | `custom-placeholder` | `string` | `'请输入你的问题...'` | 自定义输入框的placeholder |
@@ -464,6 +495,8 @@ const assistantConfig = {
 | `max-history-count` | `number` | `50` | 最大历史记录数量(非alpha版本中这个值建议设置不大于200避免影响性能;alpha版本为虚拟化版本不受限制) |
 | `context-history-count` | `number` | `10` | 作为上下文参与请求的历史消息条数（会自动向上取偶数；仅在 `enable-context=true` 时生效） |
 | `enable-image-upload` | `boolean` | `false` | 是否启用图片上传 |
+| `enable-image-paste` | `boolean` | `true` | 输入框支持 Ctrl/Cmd+V 粘贴截图；需开启 `enable-image-upload` |
+| `enable-draft` | `boolean` | `false` | 自动保存未发送文字；需开启 `enable-local-storage`，按 `storage-key/domain-name` 隔离 |
 | `enable-multi-image-upload` | `boolean` | `false` | 是否启用多图上传能力，开启后最多支持上传3张图片 |
 | `supported-custom-context` | `boolean` | `false` | 否启用页面内容(文件内容)选择引用功能 |
 | `enable-voice-input` | `boolean` | `false` | 是否启用语音输入 |
@@ -483,7 +516,8 @@ const assistantConfig = {
 | `welcome-config` | `WelcomeConfig` | - | 欢迎界面配置 |
 | `preset-tasks` | `PresetTask[]` | - | 预设任务列表 |
 | `assistant-config` | `AssistantConfig` | - | AI助手配置 |
-| `custom-request-config` | `CustomRequestConfig` | - | 自定义请求配置 |
+| `openai-config` | `OpenAIConfig \| null` | - | 可选的 OpenAI 兼容接口直连配置 |
+| `custom-request-config` | `CustomRequestConfig` | - | 原业务模式的自定义请求配置 |
 | `callbacks` | `ChatCallbacks` | - | 回调函数 |
 
 ### Events
@@ -577,6 +611,9 @@ Access-Control-Allow-Origin: *
 | `sl-card-group`　　 | ShoelaceCardGroup　　 | `id?`、`items: {imageUrl?, videoUrl?, title?, description?, jumpLink?}[]`　　　　　　　　　　　　　　| 基于 Shoelace 的横向媒体卡片组（图片/视频自适应宽度，支持点击跳转）。　　 |
 | `select-list-card`　| SelectListCard　　　　| `id?`、`title?`、`multiple?`、`confirmText?`、`options: {label, value, disabled?}[]`　　　　　　　　 | 可选择列表项组件（支持单选/多选），点击确认后会派发全局事件供业务层消费。 |
 | `input-form-card`　 | InputFormCard　　　　 | `id?`、`title?`、`placeholder?`、`submitText?`、`required?`、`requiredMessage?`、`clearAfterSubmit?` | 输入表单组件，支持必填校验，提交后会派发全局事件供业务层消费。　　　　　　|
+| `sources-card`　　 | SourcesCard　　　　　| `id?`、`title?`、`defaultExpanded?`、`items: {title?, url?, icon?}[]`　　　　　　　　　　　　　　 | 来源列表组件，默认折叠/展开来源条目，支持文本链接跳转，适合知识库来源、引用来源等场景。 |
+| `thinking-card`　　 | ThinkingCard　　　　 | `id?`、`title?`、`status?`（`running`/`done`）、`content?`　　　　　　　　　　　　　　　 | 思考过程组件。流式过程中显示 loading 且不可展开，完成后显示完成图标并支持展开/收起。　　 |
+| `tool-call`　　　　 | ToolCallCard　　　　 | `id?`、`name?`、`status?`（`running`/`done`）、`content?`、`icon?`　　　　　　　　　　　　 | 工具调用组件。流式过程中不可展开，完成后支持查看工具调用结果。　　　　　　　　　　　 |
 | 持续增加中...　　　 | 持续增加中..　　　　　| 持续增加中..　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　 | 持续增加中...　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　 |
 
 **如果你不了解shoelace组件库的功能可以前往官网体验**: [shoelace组件官网:https://shoelace.style](https://shoelace.style/)
@@ -769,6 +806,124 @@ Access-Control-Allow-Origin: *
   }
 },
 
+// sources-card 组件的数据块示例
+{
+  "code": 0,
+  "result": "[[~12]]", // 固定格式,其中的数字可以更改
+  "type": "custom-component",// 固定值,不可更改
+  "props": {
+    "type": "sources-card",// 组件类型
+    "data": {
+      "id": "12",
+      "title": "Used 3 sources",
+      "defaultExpanded": false,
+      "items": [
+        {
+          "title": "Data source from twitter",
+          "url": "https://x.ant.design/components/overview",
+          "icon": "📧"
+        },
+        {
+          "title": "Data source from youtube",
+          "url": "https://x.ant.design/components/overview",
+          "icon": "https://cdn.simpleicons.org/youtube/FF0000"
+        },
+        {
+          "title": "Data source from github",
+          "url": "https://x.ant.design/components/overview",
+          "icon": "⏰"
+        }
+      ]
+    }
+  }
+},
+
+// tool-call 组件的数据块示例
+{
+  "code": 0,
+  "result": "[[~100]]", // 首次创建时使用占位符
+  "type": "custom-component",
+  "props": {
+    "type": "tool-call",
+    "data": {
+      "id": "100",
+      "name": "daily_news",
+      "status": "running",
+      "content": "正在调用 daily_news 接口..."
+    }
+  }
+},
+
+// tool-call 组件完成后原位更新
+{
+  "code": 0,
+  "result": "", // 更新事件不要再次携带占位符
+  "type": "custom-component",
+  "props": {
+    "type": "tool-call",
+    "update": true,
+    "ccIndex": "100",
+    "data": {
+      "id": "100",
+      "name": "daily_news",
+      "status": "done",
+      "content": "调用成功，取回 5 条热点"
+    }
+  }
+},
+
+// thinking-card 组件的数据块示例
+{
+  "code": 0,
+  "result": "[[~90]]", // 首次创建时使用占位符
+  "type": "custom-component",
+  "props": {
+    "type": "thinking-card",
+    "data": {
+      "id": "90",
+      "title": "深度思考中",
+      "status": "running",
+      "content": ""
+    }
+  }
+},
+
+// thinking-card 组件流式更新思考内容
+{
+  "code": 0,
+  "result": "", // 更新事件使用 ccIndex 指定原组件
+  "type": "custom-component",
+  "props": {
+    "type": "thinking-card",
+    "update": true,
+    "ccIndex": "90",
+    "data": {
+      "id": "90",
+      "title": "深度思考中",
+      "status": "running",
+      "content": "正在分析用户问题..."
+    }
+  }
+},
+
+// thinking-card 组件完成更新
+{
+  "code": 0,
+  "result": "",
+  "type": "custom-component",
+  "props": {
+    "type": "thinking-card",
+    "update": true,
+    "ccIndex": "90",
+    "data": {
+      "id": "90",
+      "title": "深度思考过程",
+      "status": "done",
+      "content": "已完成问题分析。"
+    }
+  }
+},
+
 ``` 
 
 #### 📣 业务层如何接收 SelectListCard / InputFormCard 的提交结果
@@ -838,6 +993,19 @@ window.addEventListener('cc-input-form-submit', (e) => {
 ```javascript
 // node后端流式响应示例
 let mockDataArr = [
+  // 思考过程（组件协议）：[[~90]] 占位符渲染 thinking-card，内容和状态通过 update+ccIndex 原位更新
+  { "code": 0, "result": "[[~90]]", "type": "custom-component",
+    "props": { "type": "thinking-card", "data": { "id": "90", "status": "running", "title": "深度思考中", "content": "" } } },
+  { "code": 0, "result": "", "type": "custom-component",
+    "props": { "type": "thinking-card", "update": true, "ccIndex": "90", "data": { "id": "90", "status": "running", "title": "深度思考中", "content": "好的，因为用户输入太简短，无法确定具体需求。" } } },
+  { "code": 0, "result": "", "type": "custom-component",
+    "props": { "type": "thinking-card", "update": true, "ccIndex": "90", "data": { "id": "90", "status": "done", "title": "深度思考过程", "content": "好的，因为用户输入太简短，无法确定具体需求。直接回复请求更多信息即可。" } } },
+  // 工具调用（新协议）：[[~100]] 占位符渲染 tool-call 组件，running→done 通过 update+ccIndex 同位更新
+  { "code": 0, "result": "[[~100]]", "type": "custom-component",
+    "props": { "type": "tool-call", "data": { "id": "100", "name": "daily_news", "status": "running", "content": "正在调用 daily_news 接口...\n参数: { date: \"2026-09-04\" }" } } },
+  { "code": 0, "result": "", "type": "custom-component",
+    "props": { "type": "tool-call", "update": true, "ccIndex": "100", "data": { "id": "100", "name": "daily_news", "status": "done", "content": "调用成功，取回 5 条热点:\n1. 习近平出席2026年上合组织峰会\n2. 9月3日纪念抗战胜利81周年\n3. 《医疗保障法》将于2027年1月1日施行\n4. 前7月规模以上工业企业利润同比增长17.6%\n5. 国家为13周岁女孩免费补种HPV疫苗" } } },
+  // 正式内容
   {"code": 0, "result": "# Vue.js特点介绍\n\n", "is_end": false},
   {"code": 0, "result": "## 1. 渐进式框架\n", "is_end": false},
   {"code": 0, "result": "Vue.js采用渐进式设计，", "is_end": false},
@@ -991,9 +1159,9 @@ mockDataArr.forEach((data, index) => {
 }
 ```
 
-## 🔌 使用官方提供的AI接口
+## 🔌 使用官方免费提供的AI接口
 
-**如果你不希望自己去实现这个接口,您也可以选择官方提供的API接口**
+**如果你不希望自己去实现这个接口,您也可以选择官方免费提供的API接口**
 
 接口文档:[https://luckycola.com.cn/public/docs/shares/sdk/ai-assistant.html](https://luckycola.com.cn/public/docs/shares/sdk/ai-assistant.html)
 
@@ -1014,7 +1182,9 @@ mockDataArr.forEach((data, index) => {
       // 自定义的系统提示词
       systemPrompt: '你是一位精通各种编程语言的高级工程师,可以帮我用户解答各种编程问题.',
       // 官网(luckycola.com.cn)[用户中心]获取的AppKey
-      appKey: '643d*********a'
+      appKey: '643d*********a',
+      // 接口是否使用普通请求模式(非流式)
+      jsonMode: false,
     },
     requestParamProcessor: (baseParams, customParams) => {
       // ...
@@ -1059,7 +1229,59 @@ mockDataArr.forEach((data, index) => {
 - 点击后进入全屏覆盖层模式，聊天区域会在页面中居中展示
 - 退出全屏后恢复悬浮球面板布局
 
-### 自定义请求配置
+### OpenAI 兼容接口直连
+
+`ChatPanel` 和 `SuspendedBallChat` 均可通过 `openai-config` 直接连接 Chat Completions 兼容接口，无需自建协议转换后端：
+
+```vue
+<ChatPanel
+  app-name="本地助手"
+  domain-name="local"
+  :openai-config="{
+    baseURL: 'http://localhost:1234/v1',
+    model: 'your-model',
+    apiKey: 'your-key',
+    systemPrompt: '请用中文回答'
+  }"
+  :enable-streaming="true"
+/>
+```
+
+- `baseURL` 包含服务版本前缀，组件追加 `/chat/completions`；本地服务无需鉴权时可省略 `apiKey`。
+- 可选 `headers`、`extraBody` 和 `timeout`（总时限，默认 120000ms）。`extraBody` 可传生成/厂商参数；不能覆盖 `model/messages/stream`，首版不支持工具调用及多候选回复。
+- 支持多轮、图片、引用、停止和重新生成；图片需模型支持。已有回答通过其工具栏重新生成，会替换目标回答并移除后续对话，不重复添加用户消息；纯失败或尚未输出就停止时，可重新输入发送，不显示额外重试按钮。
+- **配置优先级：同时配置 `openai-config` 和业务 `url/custom-request-config` 时，`openai-config` 优先**，业务参数和请求头不参与合并。移除 `openai-config` 或设为 `null` 后恢复原业务模式；OpenAI 配置无效时提示错误并保留输入和附件，**不会自动回退到业务接口**。
+- 接口须允许浏览器跨域访问，并满足浏览器的 HTTPS/本地网络访问限制。厂商参数通过 `extraBody` 配置；工具栏联动见下例。响应中的字符串 `reasoning_content/reasoning` 由现有思考组件展示，与正文、后续上下文分离；服务未返回思考内容时不显示思考卡片。
+- 新模式成功回复依次触发流终态（如有）、`onAssistantMessage(正文, OpenAIChatResult)`、`onRequestEnd(OpenAIChatResult)`，完成回调各一次；结果含 `status/content/reasoningContent/finishReason/raw/error`。失败触发 `onError` 和 `onRequestEnd`，取消只触发结束，均不触发回答完成；发送前校验失败仅触发 `onError`。思考流另提供 `reasoningContent/accumulatedReasoningContent`。
+- 图片、预制任务、清空、工单等回调继续生效；插入回调首参数排除思考卡占位符，第三参数保留完整消息。重新生成不重复触发 `onUserMessage`；不同服务需隔离历史/草稿时，设置不同的 `storage-key/domain-name`。
+
+#### 思考 / 联网工具栏联动
+
+两种组件均支持：启用 `enable-deep-thinking`，并用 `openaiConfig.getExtraBody` 将本实例的开关状态映射为厂商参数。下面以千问 `qwen3.8-omni-flash` 为例：
+
+```ts
+import type { OpenAIConfig, ChatInputCustomTool } from 'ai-suspended-ball-chat'
+const openaiConfig: OpenAIConfig = {
+  baseURL: '你的千问接口基础地址', model: 'qwen3.8-omni-flash', apiKey: 'your-key',
+  getExtraBody: ({ deepThinking, customTools }) => ({
+    reasoning_effort: deepThinking ? 'medium' : 'none',
+    enable_search: !!customTools.search,
+    ...(customTools.search ? { search_options: { search_strategy: 'agent' } } : {})
+  })
+}
+const customTools: ChatInputCustomTool[] = [{
+  id: 'search', toolName: '联网搜索', enableActive: true,
+  clickCallback: ({ active }) => console.log('联网搜索:', active)
+}]
+// <ChatPanel ... :openai-config="openaiConfig" :enable-deep-thinking="true"
+//   :custom-tools="customTools" :enable-streaming="true" />
+```
+
+`getExtraBody` 必须是同步、无副作用函数，返回对象；结果浅合并覆盖静态 `extraBody`，同样不能覆盖 `model/messages/stream` 等保留字段。`customTools` 按工具 `id` 提供可切换工具的布尔状态，默认关闭，原点击回调继续触发。按钮只影响下一次发送，不中断当前请求；重新生成沿用原问题的开关快照（包含在 UI 历史的 `openaiToolbarState` 中），旧历史无快照时使用当前状态。各实例独立。
+
+未提供映射时，OpenAI 模式隐藏内置思考按钮，原业务模式不受影响。上述参数以[千问文档](https://docs.bailian.console.aliyun.com/zh/model-studio/qwen-omni)为准；其他厂商/模型需自行映射支持的参数，不自动获得联网能力。
+
+### 自定义请求配置（原业务模式）
 
 ```javascript
 const customRequestConfig = {
@@ -1703,6 +1925,10 @@ A: 通过`enable-voice-input`属性控制语音输入功能：
 <SuspendedBallChat :enable-voice-input="false" />
 ```
 
+### Q: 如何使用回答的语音朗读？
+
+点击回答的朗读按钮开始播放，再次点击暂停，同一条回答再次点击继续；点击其他回答会停止旧朗读并从新回答开头播放。清空、替换历史或卸载组件会停止对应朗读。`:enable-auto-speech="true"` 可在回答完成后自动朗读（需浏览器支持语音合成，部分浏览器要求先有用户交互）。
+
 ### Q: 如何限制登录后才能使用?
 
 A: 可以通过`disable-input`配合`custom-placeholder`属性来实现：
@@ -1754,7 +1980,7 @@ A: 如果需要支持解析mermaid语法请提前在你的项目中引入资源:
 
 ### Q: 组件是否支持“深度思考模式”？
 
-A: beta版本已支持“**独立协议的深度思考模式**”,如需使用请下载beta版本.主版本中将不支持“**独立协议的深度思考模式**”,但是你仍然可以通过后端流式响应的“思考过程内容”通过包裹`<details><summary >思考过程</summary>思考的内容</details>`这种方式间接实现“深度思考模式”的功能,下面附上实现的关键代码.
+A: beta版本已支持“**独立协议的深度思考模式**”,如需使用请下载beta版本.主版本中将不支持“**独立协议的深度思考模式**”,但是你仍然可以通过后端流式响应的“思考过程内容”通过包裹`<details><summary >思考过程</summary>思考的内容</details>`这种方式间接实现“深度思考模式”的功能(也可以使用自定义组件中的thinking-card组件实现),下面附上实现的关键代码.
 
 ```js
 export function escapeHtml(input) {
@@ -1783,9 +2009,9 @@ export function wrapThinkingClose() {
 
 A: 是的,当前有三个版本: 正式版、beta版本、alpha版本。他们的差异如下:
 
-- **正式版**: 稳定版,功能最新且齐全,但此版本不支持“**独立协议的深度思考模式**”,但是你可以通过后端将“思考内容”用`<details><summary >`包裹间接实现这个功能.
+- **正式版**: 稳定版,功能最新且齐全,但此版本不支持“**独立协议的深度思考模式**”,但是你可以通过后端将“思考内容”用`<details><summary >`包裹间接实现这个功能(也可以使用自定义组件中的thinking-card组件实现).
   
-- **beta版本**: 这是一个差异版本,对齐正式版90%的功能,支持“**独立协议的深度思考模式**”,但是此版本不支持“渲染自定义组件”等功能。
+- **beta版本**: 这是一个差异版本,对齐正式版90%的功能,支持“**独立协议的深度思考模式**”,但是此版本不支持“渲染自定义组件”等功能,具体参考 [beta版本文档🔗](https://www.npmjs.com/package/ai-suspended-ball-chat/v/0.3.68-beta.1)
   
 - **alpha版本**: 这是一个实验版本, 对齐正式版100%的功能, 唯一的差异是此版本已经将“对话列表虚拟化”了以提升性能,此版本和主版本一样不支持“**独立协议的深度思考模式**”, 可能存在一些未知Bug,谨慎使用.
 
@@ -1941,4 +2167,5 @@ onMounted(async () => {
  https://www.npmjs.com/package/ai-suspended-ball-chat
 
  4、组件CDN资源地址: https://unpkg.com/ai-suspended-ball-chat@latest/dist/suspended-ball-chat.umd.js
+
 
