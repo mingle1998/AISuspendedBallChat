@@ -8,7 +8,7 @@
 
 **⚠️使用场景注意**: <u>当前是Vue3专用组件版本,如果您的业务是其他技术栈(例如React、Vue2、原生应用等),请使用 [ai-chat-embed 版本→](https://www.npmjs.com/package/ai-chat-embed)。</u>
 
-![Snipaste_2025-08-31_19-48-18.png](https://luckycola.com.cn/public/imgs/luckycola_Imghub_forever_8sbgSs4M17686524429047868.jpeg)
+![Snipaste_2025-08-31_19-48-18.png](./aiChat.gif)
 
 **《组件落地场景体验1-AI简历助手》**: [点击直达案例1🔗](https://luckycola.com.cn/public/resume/?t=123456789#/resume)
 
@@ -17,7 +17,7 @@
 > **🔔 温馨提示:** 如果您觉得阅读文档困难,也可以选择咨询*在线AI助手*: [🤖点击直达咨询→](https://luckycola.com.cn/public/dist/aiAgent.html?openChat=1&t=123456789#/)
 ---
 
-![Snipaste_2025-08-31_19-48-18.png](./aiChat.gif)
+
 
 ## ✨ 特性
 
