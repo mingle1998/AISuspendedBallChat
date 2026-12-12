@@ -39,6 +39,80 @@
 - 🎛️ **更多抽屉**: 支持自定义"更多"抽屉面板，可通过插槽渲染自定义内容
 
 
+
+<a id="top"></a>
+
+## 目录
+
+- [📦 安装](#-安装)
+- [🚀 快速开始](#-快速开始)
+  - [基础使用](#基础使用)
+  - [使用ChatPanel组件](#使用chatpanel组件)
+  - [使用Composition API](#使用composition-api)
+  - [自定义图标](#自定义图标)
+  - [自定义AI助手头像](#自定义ai助手头像)
+  - [自定义"更多"抽屉](#自定义更多抽屉)
+  - [自定义聊天内容区插槽](#自定义聊天内容区插槽)
+  - [自定义欢迎区插槽](#自定义欢迎区插槽)
+- [📋 截图粘贴与文字草稿](#-截图粘贴与文字草稿)
+- [多会话管理](#多会话管理)
+  - [使用方式](#使用方式)
+  - [配置](#配置)
+  - [实例方法](#实例方法)
+- [📋 API 参考](#-api-参考)
+  - [SuspendedBallChat Props](#suspendedballchat-props)
+  - [ChatPanel Props](#chatpanel-props)
+  - [Events](#events)
+  - [Methods](#methods)
+- [🔌 自定义后端接口需要返回数据格式](#-自定义后端接口需要返回数据格式)
+  - [流式响应格式（Server-Sent Events）](#流式响应格式server-sent-events)
+  - [WebSocket 流式响应兼容格式](#websocket-流式响应兼容格式)
+  - [普通响应格式（JSON）](#普通响应格式json)
+  - [错误响应格式](#错误响应格式)
+- [🔌 使用官方免费提供的AI接口](#-使用官方免费提供的ai接口)
+- [🔧 高级配置](#-高级配置)
+  - [悬浮球全屏模式配置](#悬浮球全屏模式配置)
+  - [OpenAI 兼容接口直连](#openai-兼容接口直连)
+  - [自定义请求配置（原业务模式）](#自定义请求配置原业务模式)
+  - [欢迎界面配置](#欢迎界面配置)
+  - [获取/设置历史列表数据](#获取设置历史列表数据)
+  - [否启用页面内容(文件内容)选择引用功能](#否启用页面内容文件内容选择引用功能)
+  - [自定义工具 custom-tools 配置示例](#自定义工具-custom-tools-配置示例)
+  - [AI助手配置](#ai助手配置)
+  - [预设任务配置](#预设任务配置)
+  - [消息插入功能使用示例](#消息插入功能使用示例)
+  - [回调函数配置](#回调函数配置)
+- [🎫 工单提交功能](#-工单提交功能)
+  - [启用工单功能](#启用工单功能)
+- [📱 响应式设计](#-响应式设计)
+- [🔒 安全性](#-安全性)
+- [🌐 浏览器支持](#-浏览器支持)
+- [📋 类型定义](#-类型定义)
+  - [AssistantConfig](#assistantconfig)
+- [📝 Markdown 渲染增强](#-markdown-渲染增强)
+  - [高亮标记语法](#高亮标记语法)
+  - [Callout 提示框](#callout-提示框)
+- [📊 Markdown 渲染 ECharts 图表](#-markdown-渲染-echarts-图表)
+  - [1) 宿主页面引入 ECharts（CDN）](#1-宿主页面引入-echartscdn)
+  - [2) Markdown 语法](#2-markdown-语法)
+  - [3) 注意事项](#3-注意事项)
+- [❓ 常见问题](#-常见问题)
+  - [Q: 样式不生效怎么办？](#q-样式不生效怎么办)
+  - [Q: 如何自定义API接口？](#q-如何自定义api接口)
+  - [Q: 如何禁用流式响应？](#q-如何禁用流式响应)
+  - [Q: 如何清除聊天历史？](#q-如何清除聊天历史)
+  - [Q: 如何获取聊天状态？](#q-如何获取聊天状态)
+  - [Q: 如何启用/禁用语音输入功能？](#q-如何启用禁用语音输入功能)
+  - [Q: 如何使用回答的语音朗读？](#q-如何使用回答的语音朗读)
+  - [Q: 如何限制登录后才能使用?](#q-如何限制登录后才能使用)
+  - [Q: 语音输入不工作怎么办？](#q-语音输入不工作怎么办)
+  - [Q: 如何自定义语音输入的语言？](#q-如何自定义语音输入的语言)
+  - [Q: 如何在小助理消息中支持解析mermaid语法](#q-如何在小助理消息中支持解析mermaid语法)
+  - [Q: 组件是否支持“深度思考模式”？](#q-组件是否支持深度思考模式)
+  - [Q: 不同版本功能上是否有差异?](#q-不同版本功能上是否有差异)
+  - [📦 包体积优化建议](#-包体积优化建议)
+- [📄 问题与交流](#-问题与交流)
+
 ## 📦 安装
 
 ```bash
@@ -48,6 +122,8 @@ yarn add ai-suspended-ball-chat
 # 或
 pnpm add ai-suspended-ball-chat
 ```
+
+[⬆️ 返回到目录](#top)
 
 ## 🚀 快速开始
 
@@ -402,6 +478,8 @@ const assistantConfig = {
 - `presetTasks`：预设任务列表
 - `onTaskClick`：触发预设任务点击的函数
 
+[⬆️ 返回到目录](#top)
+
 ## 📋 截图粘贴与文字草稿
 
 `ChatPanel` 和 `SuspendedBallChat` 均支持以下配置：
@@ -424,6 +502,74 @@ const assistantConfig = {
 - **草稿保存**：`enable-draft` 默认关闭，需同时开启本地存储。仅保存未发送文字，300ms 防抖，刷新或重开后恢复；发送或手动清空后删除，校验失败则保留。图片、引用内容和开关状态不保存。
 - **隔离与兼容**：草稿按 `storage-key + domain-name` 隔离，多实例/多用户请使用不同标识。切换标识会切换草稿；关闭保存会保留已有草稿；清空历史不清空正在编辑的草稿。存储不可用时仍可正常聊天。
 
+[⬆️ 返回到目录](#top)
+
+## 多会话管理
+
+默认关闭。开启后支持新建、切换、重命名和删除会话，最多保存 30 条，超出时自动删除创建最早的一条。
+
+### 使用方式
+
+固定面板使用 `SessionChatPanel`；悬浮球使用 `SuspendedBallChat`，配置方式相同。原 `ChatPanel` 保持单会话。
+
+```vue
+<template>
+  <div style="height: 640px">
+    <SessionChatPanel
+      ref="chat"
+      app-name="my-app"
+      domain-name="user-123"
+      url="/chat"
+      :session-config="{ enabled: true }"
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { SessionChatPanel } from 'ai-suspended-ball-chat'
+
+const chat = ref()
+</script>
+```
+
+### 配置
+
+两个组件均沿用原聊天参数，并支持以下配置。`domain-name` 传业务用户 ID 即可，无需拼接会话后缀。
+
+| 参数 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `session-config` | `{ enabled?: boolean }` | 关闭 | 设置 `{ enabled: true }` 开启多会话 |
+| `session-callbacks` | `{ onEvent?: (event: SessionEvent) => void }` | 无 | 监听会话事件；`event.type` 为 `created / switched / renamed / deleted / error`，附带 `session` 或 `error` |
+| `app-name` | `string` | 必填 | 应用标识，保持稳定 |
+| `domain-name` | `string` | 必填 | 用户标识，用于隔离不同用户的会话 |
+| `storage-key` | `string` | `'chat-history'` | 历史存储基础键，可区分同用户的不同聊天入口 |
+| `enable-local-storage` | `boolean` | `true` | 保存到当前浏览器；关闭后仅在当前组件实例内保留 |
+| `enable-draft` | `boolean` | `false` | 按会话保存未发送文字，需开启本地存储 |
+| `show-header` | `boolean` | `true` | 是否显示头部及新会话、会话历史按钮 |
+
+首次开启会接入原单会话历史。每条会话的消息条数仍由 `max-history-count` 控制，与 30 条会话上限独立。未开启草稿保存时，切换会话会丢弃未发送内容；图片、引用等临时内容不保存。
+
+### 实例方法
+
+通过 `chat.value` 调用；两种组件均支持。
+
+| 方法 | 参数 | 返回 / 说明 |
+| --- | --- | --- |
+| `listSessions()` | 无 | `SessionRecord[]`，按创建时间倒序的会话快照 |
+| `getActiveSession()` | 无 | `SessionRecord` 或 `null`，当前会话 |
+| `createSession()` | 无 | 新建并切换，成功结果的 `value.session` 为新会话 |
+| `switchSession(id)` | `id: string` | 直接切换，成功结果的 `value` 为目标会话 |
+| `renameSession(id, title)` | `id: string, title: string` | 重命名，名称去除首尾空白后限 1–50 个字符 |
+| `deleteSession(id)` | `id: string` | 二次确认后删除；删除最后一条时自动新建空会话 |
+| `retryCleanup()` | 无 | 重试未完成的数据清理 |
+| `openSessionHistory()` | 无 | 打开会话历史抽屉 |
+| `closeSessionHistory()` | 无 | 关闭会话历史抽屉 |
+
+会话快照包含 `id / title / titleSource / createdAt / updatedAt / kind`。异步方法返回 `Promise<SessionResult>`：成功为 `{ ok: true, value }`，失败或取消为 `{ ok: false, error: { code, message } }`。创建、删除成功后若 `value.cleanupPending` 为 `true`，可调用 `retryCleanup()`。生成或处理输入期间，新建和切换等操作会返回 `busy`，停止或完成后重试。
+
+[⬆️ 返回到目录](#top)
+
 ## 📋 API 参考
 
 ### SuspendedBallChat Props
@@ -445,7 +591,7 @@ const assistantConfig = {
 | `allow-history-search` | `boolean` | `false` | 是否启用记录搜索功能 |
 | `enable-local-storage` | `boolean` | `true` | 是否启用本地存储 |
 | `domain-name` | `string` | `default` | 用户域,可以关联用户id实现用户维度的区分 |
-| `storage-key` | `string` | `'ai-chat-history'` | 本地存储键名 |
+| `storage-key` | `string` | `'chat-history'` | 本地存储键名 |
 | `max-history-count` | `number` | `50` | 最大历史记录数量(非alpha版本中这个值建议设置不大于200避免影响性能;alpha版本为虚拟化版本不受限制) |
 | `context-history-count` | `number` | `10` | 作为上下文参与请求的历史消息条数（会自动向上取偶数；仅在 `enable-context=true` 时生效） |
 | `enable-image-upload` | `boolean` | `false` | 是否启用图片上传 |
@@ -473,7 +619,9 @@ const assistantConfig = {
 | `assistant-config` | `AssistantConfig` | - | AI助手配置 |
 | `openai-config` | `OpenAIConfig \| null` | - | 可选的 OpenAI 兼容接口直连配置 |
 | `custom-request-config` | `CustomRequestConfig` | - | 原业务模式的自定义请求配置 |
-| `callbacks` | `ChatCallbacks` | - | 回调函数 |
+| `callbacks` | `ChatCallbacks` | - | 聊天回调函数 |
+| `session-config` | `SessionConfig` | 关闭 | 多会话配置，只有 `{ enabled: true }` 开启；详细参数见本文“多会话管理” |
+| `session-callbacks` | `SessionCallbacks` | - | 多会话事件回调，独立于聊天回调 |
 
 ### ChatPanel Props
  
@@ -491,7 +639,7 @@ const assistantConfig = {
 | `allow-history-search` | `boolean` | `false` | 是否启用记录搜索功能 |
 | `enable-local-storage` | `boolean` | `true` | 是否启用本地存储 |
 | `domain-name` | `string` | `default` | 用户域,可以关联用户id实现用户维度的区分 |
-| `storage-key` | `string` | `'ai-chat-history'` | 本地存储键名 |
+| `storage-key` | `string` | `'chat-history'` | 本地存储键名 |
 | `max-history-count` | `number` | `50` | 最大历史记录数量(非alpha版本中这个值建议设置不大于200避免影响性能;alpha版本为虚拟化版本不受限制) |
 | `context-history-count` | `number` | `10` | 作为上下文参与请求的历史消息条数（会自动向上取偶数；仅在 `enable-context=true` 时生效） |
 | `enable-image-upload` | `boolean` | `false` | 是否启用图片上传 |
@@ -559,6 +707,8 @@ const assistantConfig = {
 | `getUiHistory` | - | `ChatMessage[]` | 获取当前 UI 历史列表（内存快照） |
 | `reloadUiHistory` | - | `Promise<ChatMessage[]>` | 从本地存储重载并返回最新 UI 历史列表 |
 | `setUiHistory` | `nextUiHistory: ChatMessage[]` | - | 主动设置 UI 历史列表（用于从后端注入历史，内部会进行必要校验；校验失败会提示且不会写入） |
+
+[⬆️ 返回到目录](#top)
 
 ## 🔌 自定义后端接口需要返回数据格式
 
@@ -1159,6 +1309,8 @@ mockDataArr.forEach((data, index) => {
 }
 ```
 
+[⬆️ 返回到目录](#top)
+
 ## 🔌 使用官方免费提供的AI接口
 
 **如果你不希望自己去实现这个接口,您也可以选择官方免费提供的API接口**
@@ -1192,6 +1344,8 @@ mockDataArr.forEach((data, index) => {
     // ...组件其他详细配置请查看组件文档:https://www.npmjs.com/package/ai-suspended-ball-chat
 />
 ```
+
+[⬆️ 返回到目录](#top)
 
 ## 🔧 高级配置
 
@@ -1571,6 +1725,8 @@ const callbacks = {
 }
 ```
 
+[⬆️ 返回到目录](#top)
+
 ## 🎫 工单提交功能
 
 组件支持收集需要人工处理的问题反馈，方便用户提交工单。
@@ -1630,6 +1786,8 @@ export default {
 </script>
 ```
 
+[⬆️ 返回到目录](#top)
+
 ## 📱 响应式设计
 
 组件完全支持响应式设计，在不同屏幕尺寸下都能提供良好的用户体验：
@@ -1638,6 +1796,8 @@ export default {
 - **平板端**: 适配中等屏幕，优化触摸交互
 - **移动端**: 移动优先设计，支持手势操作
 
+[⬆️ 返回到目录](#top)
+
 ## 🔒 安全性
 
 - 支持HTTPS请求
@@ -1645,12 +1805,16 @@ export default {
 - 防止XSS攻击
 - 安全的本地存储
 
+[⬆️ 返回到目录](#top)
+
 ## 🌐 浏览器支持
 
 - Chrome 88+
 - Firefox 85+
 - Safari 14+
 - Edge 88+
+
+[⬆️ 返回到目录](#top)
 
 ## 📋 类型定义
 
@@ -1665,6 +1829,8 @@ interface AssistantConfig {
 ```
 
 ---
+
+[⬆️ 返回到目录](#top)
 
 ## 📝 Markdown 渲染增强
 
@@ -1731,6 +1897,8 @@ interface AssistantConfig {
 - 标题可自定义，不填写则显示类型大写名称
 - 五种预设样式，适配不同场景
 - 自动处理内部内容的 Markdown 渲染
+
+[⬆️ 返回到目录](#top)
 
 ## 📊 Markdown 渲染 ECharts 图表
 
@@ -1854,6 +2022,7 @@ interface AssistantConfig {
 - **配置格式**: 当前 echarts 代码块内容以 `JSON.parse` 解析，因此需要是严格 JSON（不支持函数等 JS 写法）。
 ---
 
+[⬆️ 返回到目录](#top)
 
 ## ❓ 常见问题
 
@@ -2156,6 +2325,8 @@ onMounted(async () => {
 - 按需加载，提升用户体验
 - 支持多种Vue版本和写法
 
+[⬆️ 返回到目录](#top)
+
 ## 📄 问题与交流
 
  1、问题建议可提交issue:
@@ -2168,4 +2339,5 @@ onMounted(async () => {
 
  4、组件CDN资源地址: https://unpkg.com/ai-suspended-ball-chat@latest/dist/suspended-ball-chat.umd.js
 
+[⬆️ 返回到目录](#top)
 
